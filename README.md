@@ -7,17 +7,17 @@
 
 # Nikrun GitHub Action
 
-[![Test Action](https://github.com/nikrun/github-setup-nik/actions/workflows/test.yml/badge.svg)](https://github.com/nikrun/github-setup-nik/actions/workflows/test.yml)
+[![Test Action](https://github.com/nikrun/github-setup/actions/workflows/test.yml/badge.svg)](https://github.com/nikrun/github-setup/actions/workflows/test.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](./LICENSE)
 [![Website: nikrun.dev](https://img.shields.io/badge/website-nikrun.dev-0b0e14)](https://nikrun.dev)
 
-> **Official GitHub Action (`nikrun/github-setup-nik`) to install the standalone `nik` CLI for Free Pascal & Object Pascal in GitHub Actions workflows.**
+> **Official GitHub Action (`nikrun/github-setup`) to install the standalone `nik` CLI for Free Pascal & Object Pascal in GitHub Actions workflows.**
 
-[nikrun.dev](https://nikrun.dev) · [CLI](https://github.com/nikrun/cli) · [SDKs](https://github.com/nikrun/sdk) · [VS Code Extension](https://github.com/nikrun/vscode) · **[GitHub Action](https://github.com/nikrun/github-setup-nik)** · [Website](https://github.com/nikrun/web) · [Examples](https://github.com/nikrun/examples)
+[nikrun.dev](https://nikrun.dev) · [CLI](https://github.com/nikrun/cli) · [SDKs](https://github.com/nikrun/sdk) · [VS Code Extension](https://github.com/nikrun/vscode) · **[GitHub Action](https://github.com/nikrun/github-setup)** · [Website](https://github.com/nikrun/web) · [Examples](https://github.com/nikrun/examples)
 
 ---
 
-**Nikrun GitHub Action** (`nikrun/github-setup-nik`) installs the standalone **`nik` CLI** ([`nikrun/cli`](https://github.com/nikrun/cli)) into user scope (`~/.nikrun`) across Linux, macOS, and Windows (`x86_64` & `aarch64`) and adds `~/.nikrun/bin` to `GITHUB_PATH`.
+**Nikrun GitHub Action** (`nikrun/github-setup`) installs the standalone **`nik` CLI** ([`nikrun/cli`](https://github.com/nikrun/cli)) into user scope (`~/.nikrun`) across Linux, macOS, and Windows (`x86_64` & `aarch64`) and adds `~/.nikrun/bin` to `GITHUB_PATH`.
 
 The action intentionally stays minimal: it invokes the official SHA-256-verified installer endpoints (`https://nikrun.dev/install.sh` and `https://nikrun.dev/install.ps1`) and delegates all Free Pascal SDK and package provisioning directly to `nik` itself (for example on `nik build`).
 
@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: nikrun/github-setup-nik@v1
+      - uses: nikrun/github-setup@v1
 
       - run: nik build -p release --locked
 ```
@@ -50,12 +50,12 @@ Because `nik build` automatically downloads and SHA-256-verifies both the Free P
 
 ### Caching SDKs & Packages Across Runs
 
-Combine `nikrun/github-setup-nik` with [`actions/cache`](https://github.com/actions/cache) to persist `~/.nikrun/sdks` and `~/.nikrun/cache/pkg` across workflow runs:
+Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/cache) to persist `~/.nikrun/sdks` and `~/.nikrun/cache/pkg` across workflow runs:
 
 ```yaml
       - uses: actions/checkout@v7
 
-      - uses: nikrun/github-setup-nik@v1
+      - uses: nikrun/github-setup@v1
 
       - name: Cache Nikrun SDKs & Packages
         uses: actions/cache@v4
