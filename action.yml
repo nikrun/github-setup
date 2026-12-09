@@ -19,10 +19,6 @@ inputs:
     description: 'Optional custom NIKRUN_HOME root directory (defaults to ~/.nikrun). When set, NIKRUN_HOME is also exported to subsequent workflow steps.'
     required: false
     default: ''
-  github-token:
-    description: 'GitHub token used when querying nikrun/cli releases to avoid unauthenticated API rate limits.'
-    required: false
-    default: ${{ github.token }}
 
 outputs:
   version:
@@ -46,7 +42,6 @@ runs:
         INPUT_CHANNEL: ${{ inputs.channel }}
         INPUT_VERSION: ${{ inputs.version }}
         INPUT_NIKRUN_HOME: ${{ inputs.nikrun-home }}
-        GITHUB_TOKEN: ${{ inputs.github-token }}
       run: |
         set -euo pipefail
 
@@ -131,7 +126,6 @@ runs:
         INPUT_CHANNEL: ${{ inputs.channel }}
         INPUT_VERSION: ${{ inputs.version }}
         INPUT_NIKRUN_HOME: ${{ inputs.nikrun-home }}
-        GITHUB_TOKEN: ${{ inputs.github-token }}
       run: |
         $ErrorActionPreference = 'Stop'
         Set-StrictMode -Version Latest

@@ -81,7 +81,6 @@ Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/
 | `channel` | `stable` | Release channel to install (`stable` or `insider`). |
 | `version` | `""` | Specific `nik` CLI version or release tag (e.g. `0.1.0` or `v0.1.0`). When omitted, installs the latest release in `channel`. |
 | `nikrun-home` | `""` | Custom `NIKRUN_HOME` directory (defaults to `~/.nikrun`). When provided, `NIKRUN_HOME` is also exported to `GITHUB_ENV` for subsequent steps. |
-| `github-token` | `${{ github.token }}` | GitHub token passed to the installer to avoid unauthenticated GitHub Releases API rate limits. |
 
 ### Outputs
 
