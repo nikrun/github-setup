@@ -46,22 +46,22 @@ jobs:
       - run: nik build -p release --locked
 ```
 
-Because `nik build` automatically downloads and SHA-256-verifies both the Free Pascal SDK declared in `nik.yaml` (`toolchain.fpc`) and any locked packages (`nik.lock`), no separate `nik sdk install` step is needed.
+Because `nik build` automatically downloads and SHA-256-verifies both the Free Pascal Compiler declared in `nik.yaml` (`toolchain.fpc`, plus any cross-compilation SDK components) and any locked packages (`nik.lock`), no separate `nik sdk install` step is needed.
 
-### Caching SDKs & Packages Across Runs
+### Caching the SDK & Packages Across Runs
 
-Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/cache) to persist `~/.nikrun/sdks` and `~/.nikrun/cache/pkg` across workflow runs:
+Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/cache) to persist `~/.nikrun/sdk` and `~/.nikrun/cache/pkg` across workflow runs:
 
 ```yaml
       - uses: actions/checkout@v7
 
       - uses: nikrun/github-setup@v1
 
-      - name: Cache Nikrun SDKs & Packages
+      - name: Cache Nikrun SDK & Packages
         uses: actions/cache@v4
         with:
           path: |
-            ~/.nikrun/sdks
+            ~/.nikrun/sdk
             ~/.nikrun/cache/pkg
           key: nikrun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nik.yaml', 'nik.lock') }}
           restore-keys: |
