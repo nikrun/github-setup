@@ -19,7 +19,7 @@
 
 **Nikrun GitHub Action** (`nikrun/github-setup`) installs the standalone **`nik` CLI** ([`nikrun/cli`](https://github.com/nikrun/cli)) into user scope (`~/.nikrun`) across Linux, macOS, and Windows (`x86_64` & `aarch64`) and adds `~/.nikrun/bin` to `GITHUB_PATH`.
 
-The action intentionally stays minimal: it invokes the official SHA-256-verified installer endpoints (`https://nikrun.dev/install.sh` and `https://nikrun.dev/install.ps1`) and delegates all Free Pascal SDK and package provisioning directly to `nik` itself (for example on `nik build`).
+The action invokes the official SHA-256-verified installer endpoints (`https://nikrun.dev/install.sh` and `https://nikrun.dev/install.ps1`) and leaves Free Pascal SDK and package provisioning directly to `nik` (for example on `nik build` or `nik test`).
 
 ---
 
@@ -40,35 +40,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-
       - uses: nikrun/github-setup@v1
-
+      - run: nik test --locked
       - run: nik build -p release --locked
 ```
 
-Because `nik build` automatically downloads and SHA-256-verifies both the Free Pascal Compiler declared in `nik.yaml` (`toolchain.fpc`, plus any cross-compilation SDK components) and any locked packages (`nik.lock`), no separate `nik sdk install` step is needed.
-
-### Caching the SDK & Packages Across Runs
-
-Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/cache) to persist `~/.nikrun/sdk` and `~/.nikrun/cache/pkg` across workflow runs:
-
-```yaml
-      - uses: actions/checkout@v7
-
-      - uses: nikrun/github-setup@v1
-
-      - name: Cache Nikrun SDK & Packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.nikrun/sdk
-            ~/.nikrun/cache/pkg
-          key: nikrun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nik.yaml', 'nik.lock') }}
-          restore-keys: |
-            nikrun-${{ runner.os }}-${{ runner.arch }}-
-
-      - run: nik build -p release --locked
-```
+For `actions/cache` recipes (`~/.nikrun/sdk` and `~/.nikrun/cache/pkg`), single-runner cross-compilation matrices, LCOV test coverage export, and supported runner architectures, see **[CI/CD Documentation (`nikrun.dev/docs/ci`)](https://nikrun.dev/docs/ci)**.
 
 ---
 
@@ -79,7 +56,7 @@ Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/
 | Input | Default | Description |
 | :--- | :--- | :--- |
 | `channel` | `stable` | Release channel to install (`stable` or `insider`). |
-| `version` | `""` | Specific `nik` CLI version or release tag (e.g. `0.1.0` or `v0.1.0`). When omitted, installs the latest release in `channel`. |
+| `version` | `""` | Specific `nik` CLI version or release tag (e.g. `0.6.0` or `v0.6.0-...`). When omitted, installs the latest release in `channel`. |
 | `nikrun-home` | `""` | Custom `NIKRUN_HOME` directory (defaults to `~/.nikrun`). When provided, `NIKRUN_HOME` is also exported to `GITHUB_ENV` for subsequent steps. |
 
 ### Outputs
@@ -89,16 +66,6 @@ Combine `nikrun/github-setup` with [`actions/cache`](https://github.com/actions/
 | `version` | Resolved `nik` CLI version tag reported by `nik --version`. |
 | `nik-path` | Absolute path to the installed `nik` (`nik.exe` on Windows) binary. |
 | `nikrun-home` | Resolved `NIKRUN_HOME` root directory. |
-
----
-
-## Supported Runners
-
-| OS | `x86_64` | `aarch64` / `arm64` |
-| :--- | :--- | :--- |
-| **Linux** | `ubuntu-latest`, `ubuntu-24.04` | `ubuntu-24.04-arm` |
-| **macOS** | `macos-15-intel` | `macos-latest` |
-| **Windows** | `windows-latest` | `windows-11-arm` |
 
 ---
 
