@@ -22,7 +22,7 @@ inputs:
 
 outputs:
   version:
-    description: 'Resolved nik CLI version tag reported by nik --version.'
+    description: 'Resolved nik CLI version tag reported by nik self version.'
     value: ${{ steps.setup-unix.outputs.version || steps.setup-win.outputs.version }}
   nik-path:
     description: 'Absolute path to the installed nik executable.'
@@ -202,7 +202,7 @@ runs:
         $global:LASTEXITCODE = 0
         $VerLine = ((& $NikBin --no-color --version) | Out-String).Trim()
         if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($VerLine)) {
-          throw "Failed to verify installed nik binary via 'nik --version'."
+          throw "Failed to verify installed nik binary via 'nik self version'."
         }
 
         $Parts = @($VerLine -split '\s+')

@@ -50,7 +50,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $env:OUT_NIKRUN_HOME)) { throw "nikrun-home does not exist: $env:OUT_NIKRUN_HOME" }
 
           $ver = (nik --no-color --version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0) { throw 'nik --version failed from PATH.' }
+          if ($LASTEXITCODE -ne 0) { throw 'nik self version failed from PATH.' }
           Write-Host "nik from PATH -> $ver"
           if (-not $ver.Contains($env:OUT_VERSION)) {
             throw "Expected '$ver' to contain '$($env:OUT_VERSION)'."

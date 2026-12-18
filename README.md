@@ -63,7 +63,7 @@ For `actions/cache` recipes (`~/.nikrun/sdk` and `~/.nikrun/cache/pkg`), single-
 
 | Output | Description |
 | :--- | :--- |
-| `version` | Resolved `nik` CLI version tag reported by `nik --version`. |
+| `version` | Resolved `nik` CLI version tag reported by `nik self version`. |
 | `nik-path` | Absolute path to the installed `nik` (`nik.exe` on Windows) binary. |
 | `nikrun-home` | Resolved `NIKRUN_HOME` root directory. |
 
