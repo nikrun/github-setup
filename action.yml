@@ -108,7 +108,7 @@ runs:
 
         echo "$INSTALL_DIR" >> "$GITHUB_PATH"
 
-        VER_LINE="$("$NIK_BIN" --no-color --version)"
+        VER_LINE="$("$NIK_BIN" --no-color self version)"
         RESOLVED_VERSION="$(printf '%s' "$VER_LINE" | awk '{print $2}')"
         echo "Verified: $VER_LINE"
 
@@ -200,7 +200,7 @@ runs:
         [System.IO.File]::AppendAllText($env:GITHUB_PATH, "$InstallDir`n", [System.Text.UTF8Encoding]::new($false))
 
         $global:LASTEXITCODE = 0
-        $VerLine = ((& $NikBin --no-color --version) | Out-String).Trim()
+        $VerLine = ((& $NikBin --no-color self version) | Out-String).Trim()
         if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($VerLine)) {
           throw "Failed to verify installed nik binary via 'nik self version'."
         }

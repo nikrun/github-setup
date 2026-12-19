@@ -49,7 +49,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $env:OUT_NIK_PATH)) { throw "nik-path does not exist: $env:OUT_NIK_PATH" }
           if (-not (Test-Path -LiteralPath $env:OUT_NIKRUN_HOME)) { throw "nikrun-home does not exist: $env:OUT_NIKRUN_HOME" }
 
-          $ver = (nik --no-color --version | Out-String).Trim()
+          $ver = (nik --no-color self version | Out-String).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'nik self version failed from PATH.' }
           Write-Host "nik from PATH -> $ver"
           if (-not $ver.Contains($env:OUT_VERSION)) {
@@ -72,7 +72,7 @@ jobs:
           if ($env:NIKRUN_HOME -ne $env:EXPECTED_HOME) {
             throw "NIKRUN_HOME env ('$env:NIKRUN_HOME') did not match output ('$env:EXPECTED_HOME')."
           }
-          $ver = (nik --no-color --version | Out-String).Trim()
+          $ver = (nik --no-color self version | Out-String).Trim()
           if ($LASTEXITCODE -ne 0 -or -not $ver.Contains('v0.1.0')) {
             throw "Unexpected pinned version output: $ver"
           }
