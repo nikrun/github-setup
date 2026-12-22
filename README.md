@@ -56,7 +56,7 @@ For `actions/cache` recipes (`~/.nikrun/sdk` and `~/.nikrun/cache/pkg`), single-
 | Input | Default | Description |
 | :--- | :--- | :--- |
 | `channel` | `stable` | Release channel to install (`stable` or `insider`). |
-| `version` | `""` | Specific `nik` CLI version or release tag (e.g. `0.6.0` or `v0.6.0-...`). When omitted, installs the latest release in `channel`. |
+| `version` | `""` | Specific `nik` CLI version or release tag (e.g. `0.17.0` or `v0.17.0-...`). When omitted, installs the latest release in `channel`. |
 | `nikrun-home` | `""` | Custom `NIKRUN_HOME` directory (defaults to `~/.nikrun`). When provided, `NIKRUN_HOME` is also exported to `GITHUB_ENV` for subsequent steps. |
 
 ### Outputs

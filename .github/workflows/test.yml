@@ -60,7 +60,7 @@ jobs:
         id: setup-custom
         uses: ./
         with:
-          version: '0.1.0'
+          version: '0.16.0'
           nikrun-home: '${{ runner.temp }}/custom-nikrun'
 
       - name: Verify Custom NIKRUN_HOME Propagation
@@ -73,7 +73,7 @@ jobs:
             throw "NIKRUN_HOME env ('$env:NIKRUN_HOME') did not match output ('$env:EXPECTED_HOME')."
           }
           $ver = (nik --no-color self version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or -not $ver.Contains('v0.1.0')) {
+          if ($LASTEXITCODE -ne 0 -or -not $ver.Contains('v0.16.0')) {
             throw "Unexpected pinned version output: $ver"
           }
           Write-Host "Pinned install verified -> $ver (NIKRUN_HOME=$env:NIKRUN_HOME)"

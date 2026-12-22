@@ -12,7 +12,7 @@ inputs:
     required: false
     default: 'stable'
   version:
-    description: 'Specific nik CLI version or release tag to install (e.g. "0.1.0" or "v0.1.0"). Leave empty for the latest release in the selected channel.'
+    description: 'Specific nik CLI version or release tag to install (e.g. "0.17.0" or "v0.17.0"). Leave empty for the latest release in the selected channel.'
     required: false
     default: ''
   nikrun-home:
